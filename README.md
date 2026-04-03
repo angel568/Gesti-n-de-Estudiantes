@@ -57,7 +57,7 @@ proyecto-selenium/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/TU_USUARIO/TU_REPO.git
+git clone https://github.com/angel568/Gesti-n-de-Estudiantes.git
 cd proyecto-selenium
 ```
 
@@ -96,7 +96,7 @@ Las capturas se guardan en `tests/reports/screenshots/`.
 
 ## Historias de usuario
 
-Documentadas en Jira: **[ENLACE A TU TABLERO JIRA]**
+Documentadas en Jira: **https://itla-team-nd8hjnp5.atlassian.net/jira/software/projects/GDE/boards/68/timeline?selectedIssue=GDE-3**
 
 | ID | Historia | Tipos de prueba |
 |---|---|---|
@@ -119,4 +119,4 @@ Documentadas en Jira: **[ENLACE A TU TABLERO JIRA]**
 
 ## Video demostrativo
 
-[ENLACE A YOUTUBE]
+https://youtu.be/QJ7hgJMQ92M

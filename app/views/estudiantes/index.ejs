@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estudiantes – Gestión</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="nav-brand">Gestión de Estudiantes</span>
+    <div class="nav-right">
+      <span>Hola, <strong><%= user.nombre %></strong></span>
+      <a href="/logout" class="btn btn-sm btn-outline">Cerrar sesión</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <% if (mensaje) { %>
+      <div id="success-message" class="alert alert-success"><%= mensaje %></div>
+    <% } %>
+
+    <div class="toolbar">
+      <h2>Lista de estudiantes</h2>
+      <a id="btn-nuevo" href="/estudiantes/nuevo" class="btn btn-primary">+ Nuevo estudiante</a>
+    </div>
+
+    <form id="form-busqueda" action="/estudiantes" method="GET" class="search-bar">
+      <input id="input-busqueda" type="text" name="busqueda" value="<%= busqueda %>" placeholder="Buscar por nombre o email…">
+      <button id="btn-buscar" type="submit" class="btn btn-secondary">Buscar</button>
+    </form>
+
+    <% if (estudiantes.length === 0) { %>
+      <p id="sin-resultados" class="empty-state">No se encontraron estudiantes.</p>
+    <% } else { %>
+      <table id="tabla-estudiantes" class="table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Nombre</th><th>Email</th><th>Carrera</th><th>Nota</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% estudiantes.forEach(e => { %>
+          <tr>
+            <td><%= e.id %></td>
+            <td class="nombre-estudiante"><%= e.nombre %></td>
+            <td><%= e.email %></td>
+            <td><%= e.carrera %></td>
+            <td><span class="badge-nota <%= e.nota >= 5 ? 'aprobado' : 'reprobado' %>"><%= e.nota %></span></td>
+            <td class="acciones">
+              <a id="btn-editar-<%= e.id %>" href="/estudiantes/editar/<%= e.id %>" class="btn btn-sm btn-warning">Editar</a>
+              <form action="/estudiantes/eliminar/<%= e.id %>" method="POST" style="display:inline" onsubmit="return confirm('¿Confirmas eliminar a <%= e.nombre %>?')">
+                <button id="btn-eliminar-<%= e.id %>" type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+              </form>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "spec": "tests/**/*.test.js",
+  "timeout": 30000,
+  "reporter": "mochawesome",
+  "reporterOptions": {
+    "reportDir": "reports",
+    "reportFilename": "report",
+    "embeddedScreenshots": true,
+    "inlineAssets": true,
+    "overwrite": true
+  }
+}

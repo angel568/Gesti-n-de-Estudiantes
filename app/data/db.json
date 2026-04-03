@@ -1,0 +1,8 @@
+{
+  "estudiantes": [
+    { "id": 1, "nombre": "Ana García", "email": "ana@test.com", "carrera": "Ingeniería", "nota": 8.5 },
+    { "id": 2, "nombre": "Luis Pérez", "email": "luis@test.com", "carrera": "Sistemas", "nota": 7.0 },
+    { "id": 3, "nombre": "María López", "email": "maria@test.com", "carrera": "Medicina", "nota": 9.2 }
+  ],
+  "nextId": 4
+}
